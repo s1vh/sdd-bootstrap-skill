@@ -211,6 +211,18 @@ Treat directory listings and provider claims as discovery evidence, not as appro
 
 Document proposed integration contracts and prerequisites when useful.
 
+### Resource-bound external capabilities (experimental D15)
+
+When a capability consumes a particular external resource (design board, repository, document, dataset, issue tracker), separate capability intent, resource identity, authentication, authorization/enforcement, and client configuration. Classify usage as engineering-time, verification-time, or product-runtime; an engineering tool is not automatically a product dependency.
+
+Reuse the project's integration inventory (`docs/MCP.md` for MCP); optionally link one structured manifest in `docs/mcp/`. Record exact approved resource IDs and applicable subresources/revision; names and account-wide discovery are not sufficient. Ask only for missing non-secret identifiers or authorization. Link approved local exports and snapshots, record provenance and resolve conflicts with the live resource through human review. Keep client adapters optional and non-executed; do not overwrite existing configuration.
+
+Record authentication by **secret reference only**, intended account/role, required operations, allowed tools and resources, actual credential scope if known, enforcement location and residual risk. A project ID, manifest, tool allowlist or prompt does not enforce resource authorization. Distinguish tool filtering from resource-argument checks. If strict isolation is required, prefer provider-scoped permissions or an independently enforced gateway with isolated credentials and no direct bypass; otherwise disable live access and use an approved fallback. Do not prescribe a proxy for every project. When isolation is not a hard constraint, explicitly disclose and obtain approval for residual scope risk before live use.
+
+Never request, inspect, echo or persist real credentials. Environment injection reduces accidental disclosure but is not an access boundary for shell-capable agents. Do not enumerate unrelated private resources. No automatic installation, connection, live invocation or credential provisioning. With separate explicit authorization, verify a minimal read against the approved resource; negative authorization tests require approved controlled fixtures. Record approval and actual verification independently. Missing credentials, wrong account, unavailable server or resource mismatch must stop affected remote work, not trigger broad discovery.
+
+Missing optional capabilities do not block otherwise unblocked tasks; required capabilities or material security gaps block dependent work, with owner and verification gate. Use approved local fallbacks when sufficient. See the D15 example in `references/Capability Discovery & MCP Integration.md` and normative rules in `references/PROJECT_CONVENTIONS.md`.
+
 Do not install, connect, authorize, or invoke external integrations merely because they have been discovered.
 
 ## 10. Knowledge Freshness
@@ -312,7 +324,7 @@ Before declaring a bootstrap implementation-ready, check that:
 4. Relevant quality, security, deployment, and verification concerns have been addressed proportionately.
 5. Documentation is internally consistent and traceable.
 6. The selected **project-files handoff** exists and is verified. Git is **optional by default**; if specifically requested, validate repository/branch/commit state, authentic identity and any authorized remote publication. A bootstrap without `.git/` is not incomplete merely for lacking Git.
-7. Secrets, licensing, and external-operation boundaries are respected.
+7. Secrets, licensing, and external-operation boundaries are respected. Where D15 applies, resource identifiers, secret references, authorized operations, actual enforcement status, fallback and dependent-task readiness are explicit; do not label untested isolation as verified.
 8. At least one approved-scope implementation task is genuinely unblocked. Any material unverified provider-tier critical flow is scheduled as an early feasibility gate before dependent implementation; do not mislabel the unknown as passed.
 9. No critical unresolved issue invalidates the proposed starting task.
 
